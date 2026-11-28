@@ -1,0 +1,18 @@
+.page{min-height:100vh;background:linear-gradient(160deg,#1e3a8a 0%,#1d4ed8 42%,#f5f7fb 42.2%,#f5f7fb 100%);padding:0 40rpx 60rpx}
+.hero{padding:90rpx 0 70rpx;text-align:center;color:#fff}
+.logo{width:120rpx;height:120rpx;line-height:120rpx;margin:0 auto 24rpx;border-radius:34rpx;background:rgba(255,255,255,.16);border:2rpx solid rgba(255,255,255,.35);font-size:56rpx;font-weight:700}
+.brand{font-size:40rpx;font-weight:700;letter-spacing:4rpx}
+.sub{font-size:24rpx;opacity:.75;margin-top:12rpx}
+.card{background:#fff;border-radius:24rpx;padding:44rpx 36rpx;box-shadow:0 16rpx 50rpx rgba(15,23,42,.1)}
+.title{font-size:32rpx;font-weight:700;color:#0d1b3e;margin-bottom:36rpx}
+.field{margin-bottom:28rpx}
+.field label{display:block;font-size:24rpx;color:#475569;margin-bottom:12rpx;font-weight:600}
+.field input{background:#f8fafc;border:2rpx solid #e2e8f0;border-radius:14rpx;padding:22rpx 24rpx;font-size:28rpx;color:#0f172a;height:auto}
+.btn{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;font-size:30rpx;font-weight:600;letter-spacing:6rpx;border:none;border-radius:14rpx;padding:24rpx;margin-top:8rpx;box-shadow:0 10rpx 24rpx rgba(37,99,235,.28)}
+.tip{color:#dc2626;font-size:24rpx;margin-top:20rpx;text-align:center}
+.demo{margin-top:40rpx}
+.demo-title{font-size:22rpx;color:#64748b;margin-bottom:18rpx;text-align:center}
+.demo-row{display:flex;gap:20rpx}
+.demo-item{flex:1;background:#fff;border:2rpx solid #dbe4f0;border-radius:16rpx;padding:24rpx 12rpx;text-align:center}
+.demo-item b{display:block;font-size:26rpx;color:#1d4ed8}
+.demo-item span{display:block;font-size:20rpx;color:#94a3b8;margin-top:8rpx}

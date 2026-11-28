@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>启贝口腔 · 患者端（网页版）</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#e8edf5;color:#1f2937;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;font-size:14px;line-height:1.5}
+#phone{max-width:430px;margin:0 auto;min-height:100vh;background:#f5f7fb;box-shadow:0 0 30px rgba(13,27,62,.12);position:relative;padding-bottom:64px}
+.page{min-height:100vh;padding:12px 12px 30px}
+.card{background:#fff;border-radius:12px;padding:15px;margin-bottom:12px;box-shadow:0 2px 10px rgba(13,27,62,.06)}
+.card-title{font-size:15px;font-weight:700;color:#1d4ed8;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.muted,.small{color:#6b7280;font-size:12px}
+.blue{color:#2563eb}.orange{color:#d97706}.red{color:#dc2626}
+.row{display:flex;align-items:center}.between{justify-content:space-between}
+.divider{height:1px;background:#eef2f5;margin:10px 0}
+.tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#dbeafe;color:#1d4ed8;font-size:11px;white-space:nowrap}
+.tag-warn{background:#fef3c7;color:#b45309}.tag-gray{background:#f1f5f9;color:#64748b}.tag-red{background:#fee2e2;color:#b91c1c}
+.tag-ok{background:#dcfce7;color:#15803d}
+.btn{display:block;width:100%;border:none;border-radius:8px;padding:11px 0;text-align:center;font-size:14px;cursor:pointer;line-height:1.4}
+.btn-primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.25)}
+.btn-ghost{background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe}
+.btn-sm{display:inline-block;width:auto;padding:6px 14px;font-size:12px;margin:6px 6px 0 0}
+.grid{display:flex;flex-wrap:wrap}.grid-4>div{width:25%;box-sizing:border-box}
+.entry{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 4px;cursor:pointer}
+.entry-icon{width:44px;height:44px;border-radius:12px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:17px;color:#2563eb;font-weight:700;margin-bottom:6px}
+.entry-text{font-size:12px;color:#374151}
+.stat-num{font-size:22px;font-weight:700;color:#2563eb;display:block}.stat-label{font-size:11px;color:#6b7280}
+.list-item{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #eef2f5}
+.list-item:last-child{border-bottom:none}
+.item-title{font-size:14px;font-weight:600;display:block}.item-sub{font-size:12px;color:#6b7280;display:block;margin-top:4px}
+/* 顶部 */
+.hero{background:linear-gradient(135deg,#0d1b3e,#1d4ed8 62%,#3b82f6);color:#fff;border-radius:0 0 22px 22px;padding:20px 18px 26px;margin:-12px -12px 14px}
+.hero .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700}
+.hero .badge{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-weight:700}
+.hero p{font-size:12px;opacity:.8;margin:6px 0 18px 44px}
+.hero .u{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.9}
+/* 底部导航 */
+#tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:58px;background:#fff;border-top:1px solid #eef2f5;display:flex;z-index:10;box-shadow:0 -2px 12px rgba(13,27,62,.05)}
+#tabbar div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:#6b7280;cursor:pointer;gap:2px}
+#tabbar div.active{color:#2563eb;font-weight:600}
+#tabbar .ti{font-size:18px;line-height:1}
+/* 券 */
+.coupon{background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:#fff;border-radius:12px;padding:16px;margin-bottom:10px;position:relative;overflow:hidden}
+.coupon.used{background:#e5e7eb;color:#6b7280}
+.coupon::after{content:"";position:absolute;right:-20px;bottom:-30px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.08)}
+.coupon .name{font-size:16px;font-weight:700}.coupon .code{font-size:20px;letter-spacing:3px;font-weight:700;margin:12px 0 6px}
+.coupon .meta{font-size:11px;opacity:.85}
+/* 表单 */
+.form-item{margin-bottom:14px}
+.form-item label{display:block;font-size:12px;color:#475569;margin-bottom:6px;font-weight:600}
+.form-item input,.form-item select{width:100%;padding:11px 12px;border:1px solid #d6deeb;border-radius:8px;background:#fbfcfe;outline:none;color:#1f2937}
+.form-item input:focus,.form-item select:focus{border-color:#2563eb;background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 14px;border:1px solid #d6deeb;border-radius:999px;background:#fff;font-size:12px;color:#475569;cursor:pointer}
+.chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
+/* 预约成功 */
+.success{text-align:center;padding:26px 14px}
+.success .mark{width:66px;height:66px;border-radius:50%;background:#dcfce7;color:#15803d;font-size:34px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.success h3{font-size:19px;color:#0d1b3e;margin-bottom:6px}
+.success p{font-size:12px;color:#6b7280;margin-bottom:16px}
+/* 登录 */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0d1b3e,#1d4ed8);padding:24px}
+#login .box{background:#fff;border-radius:16px;padding:30px 22px;width:100%;max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+#login h2{color:#1d4ed8;text-align:center;margin-bottom:6px}
+#login input{width:100%;padding:11px;border:1px solid #d6deeb;border-radius:8px;margin:10px 0;outline:none}
+#login input:focus{border-color:#2563eb}
+.demo-acct{background:#f8fafc;border:1px solid #dbe4f0;border-radius:8px;padding:9px 4px;color:#1d4ed8;font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+.demo-acct:hover{border-color:#2563eb;background:#eff6ff}
+</style>
+</head>
+<body>
+<div id="login"><div class="box">
+  <h2>🦷 启贝口腔 · 患者端</h2>
+  <p class="muted" style="text-align:center;margin-bottom:18px">请使用患者账号登录</p>
+  <input id="tel" placeholder="用户名" autocomplete="off">
+  <input id="pwd" type="password" placeholder="登录密码">
+  <button class="btn btn-primary" id="btn-login" style="margin-top:8px">登 录</button>
+  <div id="login-err" style="color:#dc2626;font-size:12px;text-align:center;margin-top:10px;min-height:16px"></div>
+  <div style="margin-top:14px;border-top:1px solid #eef2f7;padding-top:12px">
+    <div class="muted" style="font-size:11px;margin-bottom:8px;text-align:center">演示账号（点击填入 · 密码 123456）</div>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="demo-acct" data-u="patient01" style="flex:1">patient01<br><span style="font-size:10px;opacity:.7">陈女士</span></button>
+      <button type="button" class="demo-acct" data-u="patient02" style="flex:1">patient02<br><span style="font-size:10px;opacity:.7">王先生</span></button>
+    </div>
+  </div>
+</div></div>
+
+<div id="phone" style="display:none">
+  <div id="app"></div>
+  <div id="tabbar">
+    <div data-tab="home" class="active"><span class="ti">🏠</span>首页</div>
+    <div data-tab="appts"><span class="ti">📅</span>预约</div>
+    <div data-tab="booking"><span class="ti">➕</span>预约挂号</div>
+    <div data-tab="coupons"><span class="ti">🎟️</span>券码</div>
+    <div data-tab="follow"><span class="ti">💬</span>随访</div>
+    <div data-tab="mine"><span class="ti">👤</span>我的</div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var KEY='qibei_patient_v1';
+var state={appts:[],coupons:[],follows:[],revisits:[],profile:{}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
+function shift(n){var d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+try{var cached=localStorage.getItem(KEY);if(cached)state=JSON.parse(cached)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function seed(){
+  state={
+    appts:[
+      {id:'AP011',date:shift(2),time:'10:30',shop:'总院',project:'种植修复复查',doctor:'郝寒冬',status:'待到店'},
+      {id:'AP007',date:shift(-6),time:'14:00',shop:'东城院区',project:'洁牙',doctor:'张晓',status:'已到店'},
+      {id:'AP003',date:shift(-13),time:'09:00',shop:'总院',project:'口腔检查',doctor:'李明远',status:'已到店'}
+    ],
+    coupons:[
+      {id:'CP001',name:'洁牙护理套餐',code:'8823006',shop:'总院',expire:'2026-12-31',status:'未使用'},
+      {id:'CP002',name:'儿童涂氟套餐',code:'8823017',shop:'东城院区',expire:'2026-10-31',status:'已核销'}
+    ],
+    follows:[
+      {id:'FP004',project:'种植修复',date:shift(1),nurse:'护士-王慧',point:'观察创口愈合情况',status:'待执行'},
+      {id:'FR002',project:'根管治疗',date:shift(-4),nurse:'护士-王慧',point:'确认无肿胀',status:'已完成',result:'正常'}
+    ],
+    revisits:[
+      {id:'RV003',project:'树脂充填',date:shift(9),doctor:'李明远',shop:'总院',status:'已确认'}
+    ]
+  };
+  save();
+}
+function tag(s){var c=/待到店|待执行|未使用/.test(s)?'tag-warn':/已完成|已到店|已核销|已确认/.test(s)?'':'tag-gray';return '<span class="tag '+c+'">'+esc(s)+'</span>'}
+var tab='home';
+function render(){
+  var h='';
+  if(tab==='home'){
+    h='<div class="hero"><div class="brand"><div class="badge">🦷</div>启贝口腔</div><p>连锁运营管理系统 · 患者服务</p><div class="u"><span>陈女士 · 138****1024</span><span>总院</span></div></div>';
+    h+='<div class="card"><div class="grid grid-4">'+
+      '<div class="entry" data-go="appts"><div class="entry-icon">📅</div><div class="entry-text">我的预约</div></div>'+
+      '<div class="entry" data-go="coupons"><div class="entry-icon">🎟️</div><div class="entry-text">套餐券码</div></div>'+
+      '<div class="entry" data-go="follow"><div class="entry-icon">💬</div><div class="entry-text">诊后随访</div></div>'+
+      '<div class="entry" data-go="revisit"><div class="entry-icon">🔁</div><div class="entry-text">复诊提醒</div></div></div></div>';
+    var pending=state.appts.filter(function(a){return a.status==='待到店'}).length;
+    h+='<div class="card"><div class="card-title">我的就诊概览</div><div class="grid grid-4">'+
+      '<div class="entry"><span class="stat-num">'+state.appts.length+'</span><span class="stat-label">全部预约</span></div>'+
+      '<div class="entry"><span class="stat-num">'+pending+'</span><span class="stat-label">待到店</span></div>'+
+      '<div class="entry"><span class="stat-num">'+state.coupons.filter(function(c){return c.status==='未使用'}).length+'</span><span class="stat-label">可用券</span></div>'+
+      '<div class="entry"><span class="stat-num">'+state.follows.filter(function(f){return f.status==='待执行'}).length+'</span><span class="stat-label">待随访</span></div></div></div>';
+    var next=state.appts.filter(function(a){return a.status==='待到店'}).sort(function(a,b){return a.date.localeCompare(b.date)})[0];
+    if(next) h+='<div class="card"><div class="card-title">最近预约</div><div class="item-title">'+esc(next.project)+' '+tag(next.status)+'</div><span class="item-sub">'+esc(next.date)+' '+esc(next.time)+' · '+esc(next.shop)+' · '+esc(next.doctor)+' 医生</span></div>';
+    h+='<div class="card"><div class="card-title">温馨提示</div><div class="small">请在预约时间前 10 分钟到店；如需变更就诊时间，请联系门店客服。<br>本端仅提供信息查询，不提供自助预约与改约。</div></div>';
+  }else if(tab==='appts'){
+    h='<div class="card"><div class="card-title">我的预约</div>';
+    state.appts.forEach(function(a){
+      h+='<div class="list-item"><div><span class="item-title">'+esc(a.project)+' '+tag(a.status)+'</span><span class="item-sub">'+esc(a.date)+' '+esc(a.time)+' · '+esc(a.shop)+'</span><span class="item-sub">主诊：'+esc(a.doctor)+' 医生 · 编号 '+esc(a.id)+'</span></div></div>';
+    });
+    h+='</div><div class="small" style="text-align:center;padding:10px">如需改约，请致电门店客服</div>';
+  }else if(tab==='coupons'){
+    h='<div class="card"><div class="card-title">套餐券码 <span class="small">出示券码由前台核销</span></div>';
+    state.coupons.forEach(function(c){
+      h+='<div class="coupon'+(c.status==='已核销'?' used':'')+'"><div class="row between"><span class="name">'+esc(c.name)+'</span><span class="tag">'+esc(c.status)+'</span></div><div class="code">'+esc(c.code)+'</div><div class="meta">适用门店：'+esc(c.shop)+' · 有效期至 '+esc(c.expire)+'</div></div>';
+    });
+    h+='</div>';
+  }else if(tab==='follow'){
+    h='<div class="card"><div class="card-title">诊后随访</div>';
+    state.follows.forEach(function(f){
+      h+='<div class="list-item"><div><span class="item-title">'+esc(f.project)+' '+tag(f.status)+'</span><span class="item-sub">'+esc(f.date)+' · 责任护士 '+esc(f.nurse)+'</span><span class="item-sub">随访要点：'+esc(f.point)+'</span></div></div>';
+    });
+    h+='</div><div class="card"><div class="card-title">随访结果确认</div><div class="small">医护人员登记结果后，您将在此查看。如有异常，责任医生会第一时间联系您。</div><button class="btn btn-ghost btn-sm" id="ack">我已查看随访要点</button></div>';
+  }else if(tab==='booking'){
+    h='<div class="card"><div class="card-title">预约挂号</div>'+
+      '<div class="form-item"><label>就诊项目</label><select id="bk-project">'+
+      '<option>洁牙</option><option>口腔检查</option><option>树脂充填</option><option>根管治疗</option><option>种植修复复查</option><option>儿童涂氟</option></select></div>'+
+      '<div class="form-item"><label>就诊门店</label><select id="bk-shop"><option>总院</option><option>东城院区</option><option>江畔院区</option></select></div>'+
+      '<div class="form-item"><label>主诊医生</label><select id="bk-doctor"><option>郝寒冬</option><option>李明远</option><option>张晓</option><option>王敏</option></select></div>'+
+      '<div class="form-item"><label>就诊日期</label><input id="bk-date" type="date" value="'+shift(1)+'"></div>'+
+      '<div class="form-item"><label>就诊时段</label><div class="chips" id="bk-times">'+
+      '<span class="chip on" data-t="09:00">09:00</span><span class="chip" data-t="10:30">10:30</span><span class="chip" data-t="14:00">14:00</span><span class="chip" data-t="16:30">16:30</span></div></div>'+
+      '<button class="btn btn-primary" id="bk-submit" style="margin-top:8px">提交预约</button>'+
+      '<div class="small" style="text-align:center;margin-top:12px">提交后前台将与您电话确认，请留意来电</div></div>';
+  }else if(tab==='revisit'){
+    h='<div class="card"><div class="card-title">复诊提醒</div>';
+    state.revisits.forEach(function(r){
+      h+='<div class="list-item"><div><span class="item-title">'+esc(r.project)+' '+tag(r.status)+'</span><span class="item-sub">建议复诊：'+esc(r.date)+' · '+esc(r.doctor)+' 医生</span><span class="item-sub">门店：'+esc(r.shop)+'</span></div></div>';
+    });
+    h+='</div><div class="small" style="text-align:center;padding:10px">复诊时间由前台与您电话确认后安排</div>';
+  }else if(tab==='mine'){
+    h='<div class="card"><div class="card-title">个人信息</div>'+
+      '<div class="list-item"><span class="muted">姓名</span><span>陈女士</span></div>'+
+      '<div class="list-item"><span class="muted">手机号</span><span>138****1024</span></div>'+
+      '<div class="list-item"><span class="muted">所属门店</span><span>总院</span></div>'+
+      '<div class="list-item"><span class="muted">患者编号</span><span>P001</span></div></div>'+
+      '<div class="card"><div class="card-title">隐私与授权</div><div class="small">您的信息仅用于就诊服务与诊后随访，不会对外公开。</div></div>'+
+      '<button class="btn btn-ghost" id="reset" style="margin-top:6px">重置演示数据</button>';
+  }
+  $('app').innerHTML='<div class="page">'+h+'</div>';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-go]'),function(el){el.onclick=function(){go(el.getAttribute('data-go'))}});
+  var ack=$('ack'); if(ack) ack.onclick=function(){alert('已确认查看随访要点')};
+  var reset=$('reset'); if(reset) reset.onclick=function(){seed();render();alert('已重置')};
+  // 预约时段选择
+  Array.prototype.forEach.call(document.querySelectorAll('#bk-times .chip'),function(el){
+    el.onclick=function(){Array.prototype.forEach.call(document.querySelectorAll('#bk-times .chip'),function(x){x.className='chip'});el.className='chip on'};
+  });
+  var bk=$('bk-submit'); if(bk) bk.onclick=submitBooking;
+  Array.prototype.forEach.call(document.querySelectorAll('#tabbar div'),function(el){el.className=el.getAttribute('data-tab')===tab?'active':''});
+}
+// 提交预约：写入本地数据并同步云端，然后显示预约成功页
+function submitBooking(){
+  var project=$('bk-project').value, shop=$('bk-shop').value, doctor=$('bk-doctor').value;
+  var date=$('bk-date').value, timeEl=document.querySelector('#bk-times .chip.on');
+  if(!date){alert('请选择就诊日期');return}
+  var time=timeEl?timeEl.getAttribute('data-t'):'09:00';
+  var no='AP'+String(Date.now()).slice(-6);
+  var appt={id:no,date:date,time:time,shop:shop,project:project,doctor:doctor,status:'待到店'};
+  state.appts.unshift(appt); save(); pushCloud(appt);
+  // 预约成功页
+  var h='<div class="card"><div class="success">'+
+    '<div class="mark">✓</div><h3>预约提交成功</h3>'+
+    '<p>我们已收到您的预约申请，前台将尽快与您电话确认</p></div>'+
+    '<div class="divider"></div>'+
+    '<div class="list-item"><span class="muted">预约编号</span><span>'+esc(no)+'</span></div>'+
+    '<div class="list-item"><span class="muted">就诊项目</span><span>'+esc(project)+'</span></div>'+
+    '<div class="list-item"><span class="muted">就诊时间</span><span>'+esc(date)+' '+esc(time)+'</span></div>'+
+    '<div class="list-item"><span class="muted">就诊门店</span><span>'+esc(shop)+'</span></div>'+
+    '<div class="list-item"><span class="muted">主诊医生</span><span>'+esc(doctor)+' 医生</span></div>'+
+    '<div class="list-item"><span class="muted">状态</span><span class="tag tag-warn">待到店</span></div></div>'+
+    '<button class="btn btn-primary" id="bk-done">查看我的预约</button>';
+  $('app').innerHTML='<div class="page">'+h+'</div>';
+  $('bk-done').onclick=function(){go('appts')};
+  Array.prototype.forEach.call(document.querySelectorAll('#tabbar div'),function(el){el.className=''});
+  window.scrollTo(0,0);
+}
+// 把新预约推送到云端（失败时静默，本地数据仍在）
+function pushCloud(appt){
+  if(location.protocol.indexOf('http')!==0)return;
+  try{
+    var x=new XMLHttpRequest();
+    x.open('POST','/api/patient/P001/booking',true);
+    x.setRequestHeader('Content-Type','application/json');
+    x.onload=function(){};
+    x.send(JSON.stringify(appt));
+  }catch(e){}
+}
+function go(t){tab=t;if(t==='revisit'||t==='booking'){Array.prototype.forEach.call(document.querySelectorAll('#tabbar div'),function(e){e.className=''})}render();window.scrollTo(0,0)}
+Array.prototype.forEach.call(document.querySelectorAll('#tabbar div'),function(el){el.onclick=function(){go(el.getAttribute('data-tab'))}});
+var PATIENT_ACCOUNTS={
+  patient01:{pass:'123456',name:'陈女士',tel:'138****1024',shop:'总院'},
+  patient02:{pass:'123456',name:'王先生',tel:'139****7788',shop:'东城院区'}
+};
+function doLogin(){
+  var u=$('tel').value.trim().toLowerCase(),p=$('pwd').value.trim();
+  var acc=PATIENT_ACCOUNTS[u];
+  if(!acc){$('login-err').textContent='账号不存在，请检查后重试';return}
+  if(acc.pass!==p){$('login-err').textContent='密码错误，请重新输入';$('pwd').value='';return}
+  $('login-err').textContent='';
+  try{localStorage.setItem('qibei_patient_user',u)}catch(e){}
+  if(!state.appts.length)seed();
+  $('login').style.display='none';$('phone').style.display='block';fetchCloud();render();
+}
+$('btn-login').onclick=doLogin;
+$('pwd').onkeydown=function(e){if(e.key==='Enter')doLogin()};
+Array.prototype.forEach.call(document.querySelectorAll('.demo-acct'),function(el){
+  el.onclick=function(){$('tel').value=el.getAttribute('data-u');$('pwd').value='123456';$('login-err').textContent=''};
+});
+// 不做自动登录：每次打开都显示登录页
+try{localStorage.removeItem('qibei_patient_user')}catch(e){}
+if(!state.appts.length)seed();
+$('login').style.display='flex';$('phone').style.display='none';
+render();
+
+// 连接云端数据库：在线时从阿里云 /api/patient/P001 拉取真实数据
+function fetchCloud(){
+  if(location.protocol.indexOf('http')!==0)return;
+  try{
+    var x=new XMLHttpRequest();
+    x.open('GET','/api/patient/P001',true);
+    x.onload=function(){
+      if(x.status===200){
+        var r=JSON.parse(x.responseText);
+        if(r.ok&&r.data){
+          state.appts=r.data.appts||state.appts;
+          state.coupons=r.data.coupons||state.coupons;
+          state.follows=r.data.follows||state.follows;
+          state.revisits=r.data.revisits||state.revisits;
+          save();render();
+        }
+      }
+    };
+    x.send(null);
+  }catch(e){}
+}
+})();
+</script>
+</body>
+</html>

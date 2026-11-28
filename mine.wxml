@@ -1,0 +1,18 @@
+<view class="card"><view class="card-title">个人信息</view>
+  <view class="list-item"><text class="muted">姓名</text><text>陈女士</text></view>
+  <view class="list-item"><text class="muted">手机号</text><text>138****1024</text></view>
+  <view class="list-item"><text class="muted">所属门店</text><text>总院</text></view>
+  <view class="list-item"><text class="muted">患者编号</text><text>P001</text></view>
+</view>
+<view class="card"><view class="card-title">复诊提醒</view>
+  <view class="list-item" wx:for="{{revisits}}" wx:key="id">
+    <view class="item-title">{{item.project}} <text class="tag">{{item.status}}</text></view>
+    <text class="item-sub">建议复诊：{{item.date}} · {{item.doctor}} 医生</text>
+    <text class="item-sub">门店：{{item.shop}}</text>
+  </view>
+</view>
+<view class="card"><view class="card-title">隐私与授权</view>
+  <view class="muted">您的信息仅用于就诊服务与诊后随访，不会对外公开。</view>
+</view>
+<button class="btn btn-ghost" style="margin:24rpx" bindtap="reset">重置演示数据</button>
+<button class="btn btn-ghost" style="margin:0 24rpx 40rpx;color:#dc2626;border-color:#fecaca" bindtap="doLogout">退出登录</button>

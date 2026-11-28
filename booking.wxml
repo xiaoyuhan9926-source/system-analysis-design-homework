@@ -1,0 +1,55 @@
+<view wx:if="{{!success}}">
+  <view class="card">
+    <view class="card-title">预约挂号</view>
+    <view class="form-item">
+      <text class="form-label">就诊项目</text>
+      <picker mode="selector" range="{{projects}}" value="{{projectIdx}}" bindchange="onProject">
+        <view class="form-input">{{projects[projectIdx]}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">就诊门店</text>
+      <picker mode="selector" range="{{shops}}" value="{{shopIdx}}" bindchange="onShop">
+        <view class="form-input">{{shops[shopIdx]}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">主诊医生</text>
+      <picker mode="selector" range="{{doctors}}" value="{{doctorIdx}}" bindchange="onDoctor">
+        <view class="form-input">{{doctors[doctorIdx]}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">就诊日期</text>
+      <picker mode="date" value="{{date}}" start="{{today}}" bindchange="onDate">
+        <view class="form-input">{{date}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">就诊时段</text>
+      <view class="chips">
+        <view wx:for="{{times}}" wx:key="*this" class="chip {{item === time ? 'on' : ''}}" data-t="{{item}}" bindtap="onTime">{{item}}</view>
+      </view>
+    </view>
+    <button class="btn btn-primary" bindtap="submit">提交预约</button>
+    <view class="muted" style="text-align:center;margin-top:20rpx">提交后前台将与您电话确认，请留意来电</view>
+  </view>
+</view>
+
+<view wx:else>
+  <view class="card">
+    <view class="success">
+      <view class="mark">✓</view>
+      <h3>预约提交成功</h3>
+      <p>我们已收到您的预约申请，前台将尽快与您电话确认</p>
+    </view>
+    <view class="divider"></view>
+    <view class="list-item"><text class="muted">预约编号</text><text>{{result.id}}</text></view>
+    <view class="list-item"><text class="muted">就诊项目</text><text>{{result.project}}</text></view>
+    <view class="list-item"><text class="muted">就诊时间</text><text>{{result.date}} {{result.time}}</text></view>
+    <view class="list-item"><text class="muted">就诊门店</text><text>{{result.shop}}</text></view>
+    <view class="list-item"><text class="muted">主诊医生</text><text>{{result.doctor}} 医生</text></view>
+    <view class="list-item"><text class="muted">状态</text><text class="tag tag-warn">待到店</text></view>
+  </view>
+  <button class="btn btn-primary" bindtap="goAppts">查看我的预约</button>
+</view>

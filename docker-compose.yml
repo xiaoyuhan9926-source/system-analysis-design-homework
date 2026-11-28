@@ -1,0 +1,64 @@
+# 启贝口腔系统 · 阿里云 ECS 生产部署（强制 MySQL 模式）
+# 用法：docker compose up -d --build
+# 说明：代码、数据库、Web 服务全部跑在阿里云 ECS 上，24 小时可访问
+services:
+  # ① 后端 API（Node.js）—— 强制连接 MySQL 数据库
+  api:
+    build: ./server
+    container_name: qibei-api
+    restart: always
+    environment:
+      PORT: 3000
+      DB_HOST: mysql            # 使用 compose 内部网络的服务名访问数据库
+      DB_PORT: 3306
+      DB_USER: qibei
+      DB_PASS: ${MYSQL_PASSWORD:-qibei123456}
+      DB_NAME: qibei_ops
+    expose:
+      - "3000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  # ② MySQL 8 数据库（数据持久化到服务器磁盘，容器重启不丢）
+  mysql:
+    image: docker.m.daocloud.io/library/mysql:8.0
+    container_name: qibei-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123456}
+      MYSQL_DATABASE: qibei_ops
+      MYSQL_USER: qibei
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-qibei123456}
+      TZ: Asia/Shanghai
+    volumes:
+      - ./server/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - mysql-data:/var/lib/mysql
+    ports:
+      # 映射出来供你用 Navicat / DataGrip 等工具远程连接查看表
+      # 注意：阿里云安全组需放行 3306；生产环境建议改回 expose 并限制来源 IP
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p${MYSQL_ROOT_PASSWORD:-root123456} || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  # ③ Nginx：托管管理端网页与患者端网页，反代 /api 到后端
+  web:
+    image: docker.m.daocloud.io/library/nginx:alpine
+    container_name: qibei-web
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/cert:/etc/nginx/cert:ro
+    depends_on:
+      - api
+
+volumes:
+  mysql-data:
