@@ -1,8 +1,0 @@
-<view class="card"><view class="card-title">我的预约 <text class="muted">共 {{appts.length}} 条</text></view>
-  <view class="list-item" wx:for="{{appts}}" wx:key="id">
-    <view class="item-title">{{item.project}} <text class="tag {{item.status === '待到店' ? 'tag-warn' : 'tag-gray'}}">{{item.status}}</text></view>
-    <text class="item-sub">{{item.date}} {{item.time}} · {{item.shop}}</text>
-    <text class="item-sub">主诊：{{item.doctor}} 医生 · 编号 {{item.id}}</text>
-  </view>
-</view>
-<view class="card"><view class="muted">如需改约或取消，请致电门店客服。本端不提供自助改约。</view></view>
