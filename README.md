@@ -10,7 +10,6 @@
 |---|---|
 | 管理端网页 | http://8.148.31.175/staff.html |
 | 患者端网页 | http://8.148.31.175/patient.html |
-| 后端健康检查 | http://8.148.31.175/api/health |
 
 后端返回 `storage: mysql` / `db: qibei_ops`，表示数据来自真实的 MySQL 数据库，不是浏览器本地存储。
 
